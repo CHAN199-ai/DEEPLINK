@@ -76,6 +76,12 @@
   --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.623 0.214 259.815);
+  
+  /* Isometric design color palette */
+  --cyan-primary: oklch(0.65 0.22 200);
+  --blue-primary: oklch(0.60 0.25 260);
+  --coral-primary: oklch(0.65 0.22 25);
+  --grid-color: oklch(0 0 0 / 3%);
 }
 
 .dark {
@@ -119,6 +125,26 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image: 
+      linear-gradient(0deg, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black tracking-tight;
+  }
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  h3 {
+    @apply text-2xl md:text-3xl;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -158,6 +184,92 @@
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  /* Isometric geometric shapes */
+  .geometric-shape {
+    @apply absolute opacity-20;
+  }
+
+  .shape-cyan {
+    background-color: hsl(180, 100%, 50%);
+  }
+
+  .shape-blue {
+    background-color: hsl(217, 100%, 55%);
+  }
+
+  .shape-coral {
+    background-color: hsl(12, 100%, 60%);
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(5deg);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-float-slower {
+    animation: float 10s ease-in-out infinite;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-500 via-blue-500 to-red-400 bg-clip-text text-transparent;
+  }
+
+  /* Section styling */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-black text-center mb-12 md:mb-16;
+  }
+
+  /* Card with glassmorphism */
+  .card-glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-700/20 rounded-2xl p-6 md:p-8 shadow-xl hover:shadow-2xl transition-shadow duration-300;
+  }
+
+  /* Responsive grid */
+  .grid-cols-responsive {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-cyan-500 text-white font-bold rounded-lg hover:bg-cyan-600 transition-colors duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-cyan-600 font-bold rounded-lg border-2 border-cyan-500 hover:bg-cyan-50 transition-colors duration-300;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-foreground text-foreground font-bold rounded-lg hover:bg-muted transition-colors duration-300;
+  }
+
+  /* Isometric perspective */
+  .perspective-iso {
+    perspective: 1200px;
+  }
+
+  .transform-iso {
+    transform-style: preserve-3d;
+    transform: rotateX(5deg) rotateZ(-5deg);
   }
 
   @media (min-width: 640px) {
