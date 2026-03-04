@@ -164,10 +164,8 @@ export default function Services() {
           <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
             Let's discuss how our services can help achieve your business objectives.
           </p>
-          <Link href="/contact">
-            <a className="inline-block px-8 py-4 bg-white text-cyan-600 font-bold rounded-lg hover:shadow-lg transition-all duration-300">
-              Schedule a Consultation
-            </a>
+          <Link href="/contact" className="inline-block px-8 py-4 bg-white text-cyan-600 font-bold rounded-lg hover:shadow-lg transition-all duration-300">
+            Schedule a Consultation
           </Link>
         </div>
       </section>
