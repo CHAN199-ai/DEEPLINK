@@ -1,13 +1,22 @@
 import { Link } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
+    { 
+      label: "Services", 
+      submenu: [
+        { href: "/services", label: "All Services" },
+        { href: "/services/software-development", label: "Software Development" },
+        { href: "/services/social-media-marketing", label: "Social Media Marketing" },
+        { href: "/services/saas", label: "SaaS Solutions" },
+      ]
+    },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
@@ -27,10 +36,33 @@ export default function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="font-semibold text-gray-700 hover:text-cyan-600 transition-colors relative group">
-                {link.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 group-hover:w-full transition-all duration-300"></span>
-              </Link>
+              <div key={link.label || link.href} className="relative group">
+                {link.submenu ? (
+                  <>
+                    <button className="font-semibold text-gray-700 hover:text-cyan-600 transition-colors flex items-center gap-1">
+                      {link.label}
+                      <ChevronDown className="w-4 h-4" />
+                    </button>
+                    {/* Dropdown Menu */}
+                    <div className="absolute left-0 mt-0 w-56 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2">
+                      {link.submenu.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="block px-4 py-2 text-gray-700 hover:bg-cyan-50 hover:text-cyan-600 transition-colors text-sm font-medium"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <Link href={link.href} className="font-semibold text-gray-700 hover:text-cyan-600 transition-colors relative group">
+                    {link.label}
+                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 group-hover:w-full transition-all duration-300"></span>
+                  </Link>
+                )}
+              </div>
             ))}
           </div>
 
@@ -59,9 +91,41 @@ export default function Navigation() {
           <div className="md:hidden pb-4 border-t border-gray-200">
             <div className="flex flex-col gap-3 pt-4">
               {navLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors font-semibold" onClick={() => setIsOpen(false)}>
-                  {link.label}
-                </Link>
+                <div key={link.label || link.href}>
+                  {link.submenu ? (
+                    <>
+                      <button
+                        onClick={() => setServicesOpen(!servicesOpen)}
+                        className="w-full text-left block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors font-semibold flex items-center justify-between"
+                      >
+                        {link.label}
+                        <ChevronDown className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
+                      </button>
+                      {servicesOpen && (
+                        <div className="pl-4 space-y-2 mt-2">
+                          {link.submenu.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              className="block px-4 py-2 text-gray-600 hover:bg-cyan-50 hover:text-cyan-600 rounded-lg transition-colors text-sm font-medium"
+                              onClick={() => setIsOpen(false)}
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors font-semibold"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </div>
               ))}
               <Link href="/contact" className="block px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-lg text-center" onClick={() => setIsOpen(false)}>
                 Get Started

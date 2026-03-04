@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Code2, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight, Code2, TrendingUp, Zap, Cloud, BarChart3, Rocket, Users } from "lucide-react";
 
 export default function Home() {
   const features = [
@@ -21,6 +21,12 @@ export default function Home() {
       description:
         "Accelerate your digital journey with innovative solutions that streamline operations and boost efficiency.",
     },
+    {
+      icon: Cloud,
+      title: "SaaS Solutions",
+      description:
+        "Cloud-based software as a service platforms designed for scalability, reliability, and seamless integration with your workflows.",
+    },
   ];
 
   const caseStudies = [
@@ -28,16 +34,25 @@ export default function Home() {
       title: "E-Commerce Platform Redesign",
       description: "Increased conversion rates by 45% through strategic UX improvements",
       category: "Software Development",
+      icon: BarChart3,
+      metric: "+45%",
+      metricLabel: "Conversion Increase",
     },
     {
       title: "Brand Social Media Growth",
       description: "Grew follower base from 50K to 500K in 12 months with targeted campaigns",
       category: "Social Media Marketing",
+      icon: Rocket,
+      metric: "10x",
+      metricLabel: "Follower Growth",
     },
     {
       title: "Cloud Migration Project",
       description: "Successfully migrated legacy systems to cloud infrastructure, reducing costs by 30%",
       category: "Software Development",
+      icon: Users,
+      metric: "-30%",
+      metricLabel: "Cost Reduction",
     },
   ];
 
@@ -126,18 +141,45 @@ export default function Home() {
           </div>
 
           <div className="grid-cols-responsive">
-            {caseStudies.map((study, idx) => (
-              <div
-                key={idx}
-                className="card-glass border-l-4 border-cyan-500 hover:border-blue-500 transition-colors duration-300"
-              >
-                <div className="inline-block px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-xs font-semibold mb-3">
-                  {study.category}
+            {caseStudies.map((study, idx) => {
+              const StudyIcon = study.icon;
+              return (
+                <div
+                  key={idx}
+                  className="card-glass border-l-4 border-cyan-500 hover:border-blue-500 transition-colors duration-300 relative overflow-hidden"
+                >
+                  {/* Background visual element */}
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 rounded-full -mr-12 -mt-12"></div>
+                  
+                  <div className="relative z-10">
+                    <div className="inline-block px-3 py-1 bg-cyan-100 text-cyan-700 rounded-full text-xs font-semibold mb-3">
+                      {study.category}
+                    </div>
+                    
+                    {/* Metric Display */}
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <h3 className="text-lg font-bold mb-2">{study.title}</h3>
+                        <p className="text-gray-600">{study.description}</p>
+                      </div>
+                      <div className="flex-shrink-0 ml-4">
+                        <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center text-white">
+                          <StudyIcon className="w-8 h-8" />
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Metric Badge */}
+                    <div className="mt-4 pt-4 border-t border-gray-200">
+                      <div className="text-center">
+                        <p className="text-2xl font-black gradient-text">{study.metric}</p>
+                        <p className="text-sm text-gray-500 font-semibold">{study.metricLabel}</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold mb-2">{study.title}</h3>
-                <p className="text-gray-600">{study.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

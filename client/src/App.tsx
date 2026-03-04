@@ -8,6 +8,9 @@ import Home from "./pages/Home";
 import Services from "./pages/Services";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import SoftwareDevelopment from "./pages/SoftwareDevelopment";
+import SocialMediaMarketing from "./pages/SocialMediaMarketing";
+import SaaS from "./pages/SaaS";
 import Navigation from "./components/Navigation";
 
 function Router() {
@@ -18,6 +21,9 @@ function Router() {
       <Switch>
         <Route path={"/"} component={Home} />
         <Route path={"/services"} component={Services} />
+        <Route path={"/services/software-development"} component={SoftwareDevelopment} />
+        <Route path={"/services/social-media-marketing"} component={SocialMediaMarketing} />
+        <Route path={"/services/saas"} component={SaaS} />
         <Route path={"/about"} component={About} />
         <Route path={"/contact"} component={Contact} />
         <Route path={"/404"} component={NotFound} />

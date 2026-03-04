@@ -7,6 +7,11 @@
 - [x] 联系我们页面（联系表单 + 地址 + 联系方式）
 - [ ] 客户案例/项目展示区域
 - [ ] 404 页面优化
+- [x] CEO 名字更新为 CHANDLER
+- [x] 核心服务增加 SaaS 服务选项
+- [x] 电话号码更新为 +971 588627510
+- [x] 增加二级/三级菜单和页面
+- [x] 成功案例添加生动的图示
 
 ## 设计系统与样式
 - [x] 配置现代等轴测设计风格
@@ -46,7 +51,8 @@
 
 ## 公司信息
 - 公司名称：DEEPLINK SOFTWARE DEVELOPMENT FZCO
-- CEO：YUANLONG QIN
+- CEO：CHANDLER
 - 邮箱：Chandler@DEEPLINKSOFTWARE.com
-- 业务范围：软件系统设计、社交媒体营销
+- 电话：+971 588627510
+- 业务范围：软件系统设计、社交媒体营销、SaaS 服务
 - 地址：Dubai, UAE (IFZA)

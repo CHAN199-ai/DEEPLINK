@@ -27,7 +27,7 @@ export default function About() {
 
   const teamMembers = [
     {
-      name: "YUANLONG QIN",
+      name: "CHANDLER",
       title: "CEO & Founder",
       bio: "Visionary leader with 15+ years of experience in software development and digital transformation.",
     },
